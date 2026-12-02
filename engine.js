@@ -139,6 +139,7 @@
   }
   /* 每个案子可自定义：灵体称呼、问灵用的计数物（蜡烛/香）、问灵场景、封面图、默认惊吓图 */
   const G = () => (S && S.ghost) || '她';
+  const ME = () => (S && S.me) || '你'; // 叙述人称：001 用“你”，002 起用当事人“我”
   const UNIT = () => (S && S.meter) || '蜡烛';
   const OUT = () => (S && S.meterOut) || '一根蜡烛灭了。';
   const SEANCE_SCENE = () => (S && S.seanceScene) || 'altar';
@@ -401,7 +402,7 @@
     if (st.anger && n.angerNote) { await typeLine(box, { t: n.angerNote.replace('{n}', ['', '一', '两', '三'][st.anger] || st.anger), cls: 'sys' }, id); await waitTap(id); box.innerHTML = ''; }
     await typeLine(box, { t: n.prompt, cls: 'sys' }, id);
     while (okLeft()) {
-      if (st.asked.length) box.innerHTML = `<p class="ln sys">${G()}还在。你还可以问。</p>`;
+      if (st.asked.length) box.innerHTML = `<p class="ln sys">${G()}还在。${ME()}还可以问。</p>`;
       const k = await new Promise((res) => {
         const qs = $('#qs');
         qs.innerHTML = n.questions.map((q, k) => (st.asked.includes(k) ? '' : `<button class="q" data-k="${k}">${q.q}</button>`)).join('');
@@ -412,7 +413,7 @@
       st.asked.push(k);
       const q = n.questions[k];
       box.innerHTML = '';
-      await typeLine(box, { t: q.q, who: '你问', cls: 'ask' }, id);
+      await typeLine(box, { t: q.q, who: ME() + '问', cls: 'ask' }, id);
       await wait(600); guard(id);
       Snd.whisper();
       for (const L of q.reply) { await typeLine(box, L, id); await waitTap(id); }

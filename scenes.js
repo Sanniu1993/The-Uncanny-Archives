@@ -316,8 +316,12 @@ window.SCENES = (function () {
        <rect x="192" y="192" width="16" height="18" fill="#151617"/>
        <path d="M300 180 q14 -26 30 0" stroke="#111" stroke-width="7" fill="none"/><rect x="294" y="180" width="12" height="18" rx="5" fill="#111"/><rect x="324" y="180" width="12" height="18" rx="5" fill="#111"/>
        <rect x="80" y="196" width="22" height="13" rx="2" fill="#222"/><rect x="82" y="198" width="18" height="9" fill="#d9e6f2" opacity=".7"/>
-       <path d="M150 300 Q150 240 200 236 Q250 240 250 300Z" fill="#050505"/><circle cx="200" cy="222" r="24" fill="#050505"/>`,
-      glow.def, '深夜打游戏的房间'
+       <rect x="120" y="246" width="140" height="30" rx="3" fill="#1b1c1e"/>${[0, 1, 2].map((r) => `<path d="M128 ${254 + r * 8} H252" stroke="#2c2e31" stroke-width="5" stroke-dasharray="7 2"/>`).join('')}
+       <path d="M118 300 Q112 268 140 258 Q160 254 168 264 L176 300Z" fill="#5a4636"/><path d="M140 258 q4 -8 12 -6 M152 256 q4 -8 12 -6" stroke="#4a382b" stroke-width="5" fill="none" stroke-linecap="round"/>
+       <ellipse cx="300" cy="268" rx="16" ry="11" fill="#1b1c1e"/><path d="M296 300 Q286 280 300 270 Q316 266 322 280 L320 300Z" fill="#5a4636"/>
+       <rect x="78" y="226" width="20" height="26" rx="2" fill="#c9c3b6" opacity=".75"/><ellipse cx="88" cy="226" rx="10" ry="3" fill="#e8e2d6" opacity=".8"/>
+       <rect x="340" y="224" width="10" height="24" rx="2" fill="#3c6a4a"/><rect x="354" y="226" width="10" height="22" rx="2" fill="#3c6a4a"/>`,
+      glow.def, '深夜，低头看见自己搭在键盘上的手'
     );
   };
 
