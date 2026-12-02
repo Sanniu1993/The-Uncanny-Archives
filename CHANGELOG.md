@@ -78,3 +78,7 @@
 - `scenes.js`：新增 9 个 SVG 场景（gamer、nightroad、roof、tankman、stairs、chopstick、hall、roofaltar、gate）+ ritual 占位。
 - `archive.js` 删掉 002 封存占位。`IMAGE_PROMPTS.md` 追加 002 的 15 张生图描述。
 - 测试：手机尺寸下自动试玩，谨慎路线到真相结局、连续触怒到失败结局（重来按钮为“从第三章「送路」重新调查”），无报错；001 问灵仍为“她 / 蜡烛 / 实拍图”。
+
+## 2026-12-02 · 002 写实插画生成指南
+- 新增 `IMAGE_GUIDE_002.md`：15 张图的文件名、优先级、ChatGPT 操作步骤（统一风格 → 底图 → 改图做变体）、逐张描述、热区与香的位置要求、常见问题。图片放 `img/zoucuomen/`（已建好）。
+- `IMAGE_PROMPTS.md` 里 002 的描述移到新文件，原处留链接。
