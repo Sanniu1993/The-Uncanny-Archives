@@ -177,10 +177,10 @@
       prompt: '天台上什么都没有。水箱是铁皮的，长方形，盖子拧不开。',
       hots: [
         {
-          x: 52, y: 47, label: '手印', clue: 'hands',
+          x: 58, y: 63, label: '手印', clue: 'hands',
           scare: { sfx: 'whisper', lines: ['我用袖子擦了一下。', '擦不掉。', '像是从铁皮里面印出来的。'] },
         },
-        { x: 50, y: 31, label: '盖子', clue: 'lid' },
+        { x: 50, y: 51, label: '盖子', clue: 'lid' },
       ],
     },
     {

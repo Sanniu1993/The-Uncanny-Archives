@@ -488,10 +488,43 @@ window.SCENES = (function () {
     return wrap(inner + stamp(v.stamp), '', name);
   }
 
+  /* 002《走错门》实拍图：img/zoucuomen/，按剧情状态（v）挑变体 */
+  const Z = (f) => 'zoucuomen/' + f;
+  const PHOTO002 = {
+    gamer: () => Z('gamer'),
+    chopstick: () => Z('chopstick'),
+    hall: () => Z('hall'),
+    ritual: () => Z('ritual'),
+    tankman: () => Z('tankman'),
+    tankcover: () => Z('tankman'),
+    roofaltar: () => Z('roofaltar'),
+    nightroad: (v) => Z(v.burn ? 'nightroad_burn' : 'nightroad'),
+    stairs: (v) => Z(v.dent ? 'stairs_dent' : 'stairs'),
+    gate: (v) => Z(v.scissors ? 'gate_scissors' : 'gate'),
+    roof: (v) => Z(v.hands ? 'roof_hands' : v.open ? 'roof_open' : 'roof'),
+  };
+  function photo002(name, v) {
+    let inner = img(PHOTO002[name](v)), defs = '';
+    if (name === 'roofaltar') {
+      /* 三炷香的香头在图上 (189,195) (209,195) (228,196)：断掉的那炷，香头的火光盖掉，只剩一点黑灰和一缕余烟 */
+      const lit = v.lit ?? 3;
+      const out = rg([[0, '#4f5254', 0.95], [0.6, '#575a5c', 0.6], [1, '#575a5c', 0]], 50, 50, 50);
+      defs = out.def;
+      inner += [189, 209, 228].map((x, i) => i < lit ? ''
+        : `<circle cx="${x}" cy="195" r="5.5" fill="url(#${out.id})"/>
+           <rect x="${x - 0.9}" y="195" width="1.8" height="4" fill="#5a2620"/><circle cx="${x}" cy="195" r="1.1" fill="#2b2a28"/>
+           <path d="M${x} 193 q3 -5 -1 -10 q-4 -5 1 -10" stroke="#a9a59b" stroke-width=".7" fill="none" opacity=".35"/>`).join('');
+      inner += `<rect width="400" height="300" fill="#000" opacity="${(3 - lit) * 0.15}"/>`;
+    }
+    const out = wrap(inner + stamp(v.stamp), defs, name);
+    return out;
+  }
+
   return {
     render(name, v) {
       v = v || {};
       if (PHOTO.has(name)) return photo(name, v);
+      if (PHOTO002[name]) return photo002(name, v);
       const fn = S[name] || S.black;
       return fn(v);
     },
