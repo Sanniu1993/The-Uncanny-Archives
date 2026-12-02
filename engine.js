@@ -137,26 +137,32 @@
     t.textContent = msg; t.hidden = false; t.classList.remove('show'); void t.offsetWidth; t.classList.add('show');
     clearTimeout(toast._t); toast._t = setTimeout(() => (t.hidden = true), 2600);
   }
+  /* 每个案子可自定义：灵体称呼、问灵用的计数物（蜡烛/香）、问灵场景、封面图、默认惊吓图 */
+  const G = () => (S && S.ghost) || '她';
+  const UNIT = () => (S && S.meter) || '蜡烛';
+  const OUT = () => (S && S.meterOut) || '一根蜡烛灭了。';
+  const SEANCE_SCENE = () => (S && S.seanceScene) || 'altar';
+  const SCARE_IMG = () => ({ scene: (S && S.scareScene) || 'girlface' });
   function updateFile() {
     $('#fileCount').textContent = st ? st.clues.length : 0;
     const a = $('#anger'), lv = st ? st.anger || 0 : 0;
     a.hidden = !S || !lv;
-    a.textContent = '她 · ' + angerLabel(lv);
+    a.textContent = G() + ' · ' + angerLabel(lv);
     a.dataset.lv = lv;
   }
   function addClue(cid) {
     if (!cid || st.clues.includes(cid)) return;
     st.clues.push(cid); updateFile(); save();
     const c = S.clues[cid];
-    toast((c.kind === 'fragment' ? '记下她的话：' : '收入档案：') + c.title);
+    toast((c.kind === 'fragment' ? '记下' + G() + '的话：' : '收入档案：') + c.title);
   }
   /* 触怒她：熄一根蜡烛、惊吓；到顶返回 true，调用方跳去失败节点 */
   async function angerUp(a = {}) {
     st.anger = (st.anger || 0) + 1; save(); updateFile();
     const dead = st.anger >= angerMax();
     const lines = dead ? (a.deadLines || (S.anger && S.anger.deadLines) || a.lines) : a.lines;
-    await scare({ lines: lines || ['她生气了。'], img: dead ? a.img || { scene: 'girlface' } : a.img, sfx: 'stab' });
-    if (!dead) toast('她的情绪：' + angerLabel(st.anger) + '　再触怒 ' + (angerMax() - st.anger) + ' 次，调查即告失败');
+    await scare({ lines: lines || [G() + '生气了。'], img: dead ? a.img || SCARE_IMG() : a.img, sfx: 'stab' });
+    if (!dead) toast(G() + '的情绪：' + angerLabel(st.anger) + '　再触怒 ' + (angerMax() - st.anger) + ' 次，调查即告失败');
     return dead;
   }
   function waitTap(id) {
@@ -261,7 +267,7 @@
         overlay.innerHTML = `<div class="sheet files" role="dialog" aria-modal="true"><h3>调查档案</h3>
           ${st.clues.length ? '' : '<p class="empty">还没有收集到任何东西。</p>'}
           ${docs.length ? `<h4>资料 · ${docs.length}</h4><ul>${list(docs)}</ul>` : ''}
-          ${frags.length ? `<h4>她说过的话 · ${frags.length}</h4><ul>${list(frags)}</ul>` : ''}
+          ${frags.length ? `<h4>${G()}说过的话 · ${frags.length}</h4><ul>${list(frags)}</ul>` : ''}
           <button class="act close" id="vclose">合上</button></div>`;
         overlay.hidden = false;
         overlay.querySelectorAll('.file-item').forEach((b) => (b.onclick = () => res(b.dataset.c)));
@@ -307,7 +313,11 @@
   R.text = async (n, id) => {
     layout(n.scene, n.v);
     const box = $('#lines');
-    for (const L of n.lines) { await typeLine(box, L, id); await waitTap(id); }
+    for (const L of n.lines) {
+      /* { doc: 'clueId' }：直接摊开一份资料并收入档案 */
+      if (L && L.doc) { Snd.paper(); await openViewer(clueHTML(S.clues[L.doc]), 'doc'); guard(id); addClue(L.doc); continue; }
+      await typeLine(box, L, id); await waitTap(id);
+    }
   };
 
   R.post = async (n, id) => {
@@ -378,12 +388,12 @@
 
   R.seance = async (n, id) => {
     stage.innerHTML = `<div class="frame in" id="frame"></div><div class="panel seance">
-      <div class="candles" id="cdl" aria-label="剩余蜡烛"></div><div class="lines" id="lines" aria-live="polite"></div>
+      <div class="candles" id="cdl" aria-label="剩余${UNIT()}"></div><div class="lines" id="lines" aria-live="polite"></div>
       <div class="qs" id="qs"></div><div class="hint" id="hint">轻触继续</div></div>`;
     const draw = () => {
       const lit = Math.max(0, angerMax() - st.anger);
-      setFrame('altar', { lit });
-      $('#cdl').innerHTML = `<span>蜡烛</span>${'<i class="c on"></i>'.repeat(lit)}${'<i class="c"></i>'.repeat(angerMax() - lit)}`;
+      setFrame(SEANCE_SCENE(), { lit });
+      $('#cdl').innerHTML = `<span>${UNIT()}</span>${'<i class="c on"></i>'.repeat(lit)}${'<i class="c"></i>'.repeat(angerMax() - lit)}`;
     };
     draw(); Snd.heart(true);
     const box = $('#lines');
@@ -391,7 +401,7 @@
     if (st.anger && n.angerNote) { await typeLine(box, { t: n.angerNote.replace('{n}', ['', '一', '两', '三'][st.anger] || st.anger), cls: 'sys' }, id); await waitTap(id); box.innerHTML = ''; }
     await typeLine(box, { t: n.prompt, cls: 'sys' }, id);
     while (okLeft()) {
-      if (st.asked.length) box.innerHTML = '<p class="ln sys">她还在。你还可以问。</p>';
+      if (st.asked.length) box.innerHTML = `<p class="ln sys">${G()}还在。你还可以问。</p>`;
       const k = await new Promise((res) => {
         const qs = $('#qs');
         qs.innerHTML = n.questions.map((q, k) => (st.asked.includes(k) ? '' : `<button class="q" data-k="${k}">${q.q}</button>`)).join('');
@@ -408,7 +418,7 @@
       for (const L of q.reply) { await typeLine(box, L, id); await waitTap(id); }
       if (q.fragment) addClue(q.fragment);
       if (!q.ok) {
-        const dead = await angerUp({ lines: q.scareLines || ['一根蜡烛灭了。'], img: q.img });
+        const dead = await angerUp({ lines: q.scareLines || [OUT()], img: q.img });
         guard(id); draw();
         if (dead) { Snd.heart(false); return { goto: S.failNode }; }
       }
@@ -417,7 +427,7 @@
     box.innerHTML = '';
     for (const L of n.finale) { await typeLine(box, L, id); await waitTap(id); }
     st.seanceDone = true; Snd.heart(false);
-    setFrame('altar', { lit: 0 });
+    setFrame(SEANCE_SCENE(), { lit: 0 });
     if (n.finaleFragment) addClue(n.finaleFragment);
     await scare(n.finaleScare);
     guard(id);
@@ -529,7 +539,7 @@
     const resumable = st && st.started && !st.done && st.i > 0;
     const retryable = st && st.done && st.failed && st.cp;
     stage.innerHTML = `<div class="cover">
-      <div class="cover-art">${SC.render('girlface')}</div>
+      <div class="cover-art">${SC.render(S.coverScene || 'girlface')}</div>
       <div class="kicker case-code">事件编号 ${caseCode(S)}</div><h1>${S.title}</h1>
       <p class="tag">${S.tagline}</p>
       <div class="cover-acts">
@@ -539,6 +549,7 @@
         <button class="act" id="startM">静音开始</button>
         <button class="act ghost" id="back">← 返回档案库</button></div>
       <p class="warn">${S.warning}</p></div>`;
+    stage.scrollTop = 0; // 从档案库进来时，别沿用列表的滚动位置
     const start = (sound) => {
       if (sound) Snd.enable();
       syncSound();
@@ -604,6 +615,7 @@
       </header>
       <ol class="dossiers">${CASES.map(dossier).join('')}</ol>
       <p class="hub-foot">调阅记录仅保存于本终端</p></div>`;
+    stage.scrollTop = 0;
     stage.scrollTop = 0;
     stage.querySelectorAll('.dossier').forEach((b) => (b.onclick = () => {
       const c = CASES.find((x) => x.id === b.dataset.id);

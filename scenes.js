@@ -284,6 +284,185 @@ window.SCENES = (function () {
     );
   };
 
+  /* ================= 002《走错门》 ================= */
+  /* 手印：灰色巴掌（x,y=掌心，r=旋转角，k=大小） */
+  function palm(x, y, r = 0, k = 1) {
+    return `<g transform="translate(${x} ${y}) rotate(${r}) scale(${k})" fill="#6f6b64" opacity=".85">
+      <ellipse cx="0" cy="0" rx="7" ry="8"/>
+      <rect x="-7" y="-19" width="2.6" height="12" rx="1.3"/><rect x="-3" y="-22" width="2.6" height="15" rx="1.3"/>
+      <rect x="1" y="-21" width="2.6" height="14" rx="1.3"/><rect x="4.6" y="-17" width="2.4" height="11" rx="1.2"/>
+      <rect x="6" y="-4" width="2.4" height="9" rx="1.2" transform="rotate(-40 7 0)"/></g>`;
+  }
+  /* 站着的人影（男，脚中心 x，脚底 y，身高 h） */
+  function man(x, y, h, op = 0.92) {
+    const s = h / 100;
+    return `<g opacity="${op}" filter="url(#__SOFT__)" fill="#070706">
+      <rect x="${x - 7 * s}" y="${y - 46 * s}" width="${6 * s}" height="${46 * s}"/><rect x="${x + 1 * s}" y="${y - 46 * s}" width="${6 * s}" height="${46 * s}"/>
+      <path d="M${x - 13 * s} ${y - 84 * s} Q${x} ${y - 90 * s} ${x + 13 * s} ${y - 84 * s} L${x + 11 * s} ${y - 44 * s} L${x - 11 * s} ${y - 44 * s} Z"/>
+      <rect x="${x - 18 * s}" y="${y - 82 * s}" width="${5 * s}" height="${38 * s}" transform="rotate(6 ${x - 16 * s} ${y - 82 * s})"/>
+      <rect x="${x + 13 * s}" y="${y - 82 * s}" width="${5 * s}" height="${38 * s}" transform="rotate(-6 ${x + 16 * s} ${y - 82 * s})"/>
+      <circle cx="${x}" cy="${y - 94 * s}" r="${8.5 * s}"/></g>`;
+  }
+  const NIGHT = () => lg([[0, '#0d0f12'], [1, '#1c1e21']]);
+
+  S.gamer = (v = {}) => {
+    const glow = rg([[0, '#8fb3d6', 0.55], [1, '#8fb3d6', 0]], 50, 50, 50);
+    return wrap(
+      `<rect width="400" height="300" fill="#0a0a0b"/>
+       <ellipse cx="200" cy="150" rx="190" ry="130" fill="url(#${glow.id})"/>
+       <rect x="40" y="210" width="320" height="12" fill="#2a2724"/><rect x="60" y="222" width="10" height="78" fill="#1a1816"/><rect x="330" y="222" width="10" height="78" fill="#1a1816"/>
+       <rect x="120" y="92" width="160" height="100" rx="4" fill="#151617"/><rect x="128" y="100" width="144" height="84" fill="#9cbad6"/>
+       <path d="M128 160 L170 128 L200 150 L240 118 L272 140 V184 H128Z" fill="#6c8aa6"/><circle cx="246" cy="122" r="5" fill="#c94b3f"/>
+       <rect x="192" y="192" width="16" height="18" fill="#151617"/>
+       <path d="M300 180 q14 -26 30 0" stroke="#111" stroke-width="7" fill="none"/><rect x="294" y="180" width="12" height="18" rx="5" fill="#111"/><rect x="324" y="180" width="12" height="18" rx="5" fill="#111"/>
+       <rect x="80" y="196" width="22" height="13" rx="2" fill="#222"/><rect x="82" y="198" width="18" height="9" fill="#d9e6f2" opacity=".7"/>
+       <path d="M150 300 Q150 240 200 236 Q250 240 250 300Z" fill="#050505"/><circle cx="200" cy="222" r="24" fill="#050505"/>`,
+      glow.def, '深夜打游戏的房间'
+    );
+  };
+
+  S.nightroad = (v = {}) => {
+    const sky = NIGHT();
+    const fire = rg([[0, '#f2b45a', 0.9], [0.4, '#c94b3f', 0.5], [1, '#c94b3f', 0]], 50, 50, 50);
+    return wrap(
+      `<rect width="400" height="300" fill="url(#${sky.id})"/>
+       <path d="M0 40 L140 70 L180 150 L170 300 H0Z" fill="#171816"/>
+       <path d="M0 140 L150 150 L170 300 H0Z" fill="#1f201d"/>
+       <path d="M150 150 L400 160 V300 H170Z" fill="#2b2c2a"/>
+       <path d="M220 300 L290 158" stroke="#8a8a82" stroke-width="2" stroke-dasharray="10 12" opacity=".5"/>
+       <rect x="86" y="40" width="6" height="112" fill="#3a3a36"/><rect x="66" y="50" width="46" height="4" fill="#3a3a36"/>
+       <path d="M69 52 Q200 70 400 60 M109 52 Q250 76 400 74" stroke="#2a2a27" stroke-width="1" fill="none"/>
+       <path d="M92 150 L150 151" stroke="#5a5a54" stroke-width="1" stroke-dasharray="2 3"/>
+       ${v.burn ? `<ellipse cx="90" cy="148" rx="60" ry="40" fill="url(#${fire.id})"/><path d="M70 152 q10 -30 18 -8 q6 -26 14 2 q6 -14 10 6 Z" fill="#f2b45a" opacity=".9"/><path d="M80 120 q-6 -40 14 -80" stroke="#55534e" stroke-width="10" fill="none" opacity=".35" filter="url(#__HAZE__)"/>` : ''}
+       <ellipse cx="330" cy="250" rx="50" ry="16" fill="#e8e1c9" opacity=".05"/>`,
+      sky.def + fire.def, '夜里的山路，坎上的电杆'
+    );
+  };
+
+  /* 楼顶：铁皮水箱 + 通往楼梯的木门。v.open 门开着，v.hands 手印，v.figure 水箱上站着人 */
+  S.roof = (v = {}) => {
+    const sky = NIGHT();
+    const moon = rg([[0, '#dcdcd2', 0.5], [1, '#dcdcd2', 0]], 50, 50, 50);
+    return wrap(
+      `<rect y="-120" width="400" height="420" fill="url(#${sky.id})"/>
+       <circle cx="330" cy="50" r="40" fill="url(#${moon.id})"/><circle cx="330" cy="50" r="9" fill="#d8d6cc" opacity=".8"/>
+       <path d="M0 150 L60 130 L120 142 L190 118 L260 136 L330 120 L400 134 V200 H0Z" fill="#141513"/>
+       <rect x="0" y="196" width="400" height="104" fill="#2a2a28"/><rect x="0" y="190" width="400" height="8" fill="#383835"/>
+       <rect x="20" y="96" width="70" height="104" fill="#22211f"/><rect x="28" y="108" width="54" height="92" fill="${v.open ? '#050505' : '#4a3a2b'}"/>
+       ${v.open ? '<path d="M28 108 L12 114 L12 204 L28 200Z" fill="#4a3a2b"/>' : '<circle cx="74" cy="156" r="2.5" fill="#9a8f80"/>'}
+       <rect x="150" y="186" width="10" height="16" fill="#1d1d1b"/><rect x="250" y="186" width="10" height="16" fill="#1d1d1b"/>
+       <rect x="128" y="104" width="150" height="84" fill="#7d7f7d"/><path d="M128 104 L150 86 L300 86 L278 104Z" fill="#9a9c99"/><path d="M278 104 L300 86 V170 L278 188Z" fill="#5f615f"/>
+       <path d="M140 130 H270 M140 160 H270" stroke="#6c6e6c" stroke-width="2"/>
+       <ellipse cx="208" cy="94" rx="20" ry="5" fill="#6e706d"/><ellipse cx="208" cy="92" rx="16" ry="3.5" fill="#868885"/>
+       ${v.hands ? palm(170, 140, -12) + palm(198, 130, 6, 1.1) + palm(226, 146, 14) + palm(184, 166, -4, .9) + palm(244, 124, 20, .85) + palm(212, 162, 0, 1) : ''}
+       ${v.figure ? man(214, 90, 74, 0.96) : ''}
+       ${stamp(v.stamp)}`,
+      sky.def + moon.def, '楼顶的铁皮水箱和天台门'
+    );
+  };
+  S.ritual = () => S.roof({ open: true }); // 头顶米碗的你：等实拍图，先用空楼顶
+  S.tankman = () => S.roof({ figure: true, hands: true, open: true });
+  /* 封面裁成宽条，镜头往上抬一点，免得人影的头被切掉 */
+  S.tankcover = () => S.tankman().replace('viewBox="0 0 400 300"', 'viewBox="0 -36 400 300"');
+
+  /* 楼梯：不锈钢扶手，转角处一个圆球。v.dent 圆球凹陷 */
+  S.stairs = (v = {}) => {
+    const ball = rg([[0, '#f4f4f0'], [0.35, '#a9aba8'], [1, '#3e403e']], 35, 30, 70);
+    return wrap(
+      `<rect width="400" height="300" fill="#151514"/>
+       <rect x="0" y="0" width="400" height="300" fill="#1f1f1d"/>
+       ${[0, 1, 2, 3, 4, 5, 6].map((i) => `<rect x="${60 + i * 40}" y="${250 - i * 26}" width="${340 - i * 40}" height="26" fill="${i % 2 ? '#2c2c29' : '#33332f'}"/>`).join('')}
+       <path d="M40 220 L300 70" stroke="#b9bbb7" stroke-width="5"/><path d="M40 222 L300 72" stroke="#ecece6" stroke-width="1.2" opacity=".6"/>
+       ${[0, 1, 2, 3, 4, 5].map((i) => `<rect x="${70 + i * 40}" y="${203 - i * 23}" width="3" height="${70}" fill="#8f918d"/>`).join('')}
+       <rect x="296" y="72" width="6" height="140" fill="#9d9f9b"/>
+       <circle cx="299" cy="62" r="14" fill="url(#${ball.id})"/>
+       ${v.dent ? '<path d="M288 54 Q298 66 310 56 Q304 74 290 68 Z" fill="#2b2c2b"/><path d="M290 55 Q298 64 308 57" stroke="#e8e8e2" stroke-width="1" fill="none" opacity=".7"/>' : ''}
+       <rect x="0" y="0" width="400" height="300" fill="#000" opacity=".25"/>
+       ${stamp(v.stamp)}`,
+      ball.def, '楼梯和转角的不锈钢圆球'
+    );
+  };
+
+  /* 立筷：灶台上一碗水，一根筷子立在中间，旁边摆着牌位 */
+  S.chopstick = (v = {}) => {
+    const lamp = rg([[0, '#e8d5a6', 0.45], [1, '#e8d5a6', 0]], 50, 40, 55);
+    return wrap(
+      `<rect width="400" height="300" fill="#0d0c0b"/>
+       <ellipse cx="200" cy="130" rx="200" ry="150" fill="url(#${lamp.id})"/>
+       <rect x="0" y="196" width="400" height="104" fill="#3a3632"/><rect x="0" y="190" width="400" height="8" fill="#4a4540"/>
+       <ellipse cx="200" cy="200" rx="58" ry="12" fill="#cfcabd"/><path d="M142 200 Q146 238 200 240 Q254 238 258 200Z" fill="#e2ddd0"/>
+       <ellipse cx="200" cy="200" rx="50" ry="9" fill="#8d9a9e"/><path d="M142 212 Q200 222 258 212" stroke="#3e6d8a" stroke-width="2" fill="none" opacity=".6"/>
+       <rect x="197" y="70" width="6" height="134" fill="#c9a66b"/><rect x="197" y="70" width="6" height="16" fill="${RED}"/>
+       <ellipse cx="200" cy="203" rx="9" ry="2" fill="#5d6a6e"/>
+       <rect x="292" y="104" width="54" height="92" fill="#2a1d14"/><rect x="298" y="112" width="42" height="72" fill="${RED}" opacity=".85"/>
+       <path d="M310 124 H328 M310 136 H328 M310 148 H328 M310 160 H328 M310 172 H328" stroke="#e5c26a" stroke-width="2" opacity=".8"/>
+       ${stamp(v.stamp)}`,
+      lamp.def, '一碗水里立着的一根筷子'
+    );
+  };
+
+  /* 堂屋：太公太婆的牌位，地上铺着凉席 */
+  S.hall = (v = {}) => {
+    const lamp = rg([[0, '#e6c98a', 0.35], [1, '#e6c98a', 0]], 50, 30, 60);
+    return wrap(
+      `<rect width="400" height="300" fill="#100e0c"/>
+       <ellipse cx="200" cy="90" rx="200" ry="150" fill="url(#${lamp.id})"/>
+       <rect x="120" y="40" width="160" height="110" fill="${RED}" opacity=".8"/><rect x="132" y="52" width="136" height="86" fill="#7a1a15"/>
+       <rect x="185" y="64" width="30" height="64" fill="#2a1d14"/><path d="M193 74 H207 M193 86 H207 M193 98 H207 M193 110 H207" stroke="#e5c26a" stroke-width="2"/>
+       <rect x="90" y="150" width="220" height="14" fill="#2f2119"/><rect x="104" y="164" width="10" height="60" fill="#22180f"/><rect x="286" y="164" width="10" height="60" fill="#22180f"/>
+       <rect x="160" y="130" width="10" height="20" fill="#c9bfa8"/><rect x="230" y="130" width="10" height="20" fill="#c9bfa8"/>
+       <rect x="0" y="230" width="400" height="70" fill="#2a2622"/>
+       <path d="M70 250 L330 246 L350 290 L50 294Z" fill="#b8a77d" opacity=".55"/><path d="M80 256 L336 252 M74 266 L340 262 M66 278 L346 274" stroke="#7d6f4e" stroke-width="1" opacity=".6"/>
+       <path d="M180 252 Q260 240 330 252 L344 284 Q250 270 196 286Z" fill="#5a5f6a" opacity=".9"/>`,
+      lamp.def, '堂屋里的牌位'
+    );
+  };
+
+  /* 问灵：楼顶小桌上三炷香，后面是水箱。v.lit 还燃着几炷 */
+  S.roofaltar = (v = {}) => {
+    const lit = v.lit ?? 3;
+    const sky = NIGHT();
+    const glow = rg([[0, '#f0a55a', 0.5], [1, '#f0a55a', 0]], 50, 50, 50);
+    const sticks = [170, 200, 230].map((x, i) => {
+      const on = i < lit;
+      return `<rect x="${x - 1.2}" y="${on ? 150 : 172}" width="2.4" height="${on ? 44 : 22}" fill="#b5864f"/>
+        ${on ? `<circle cx="${x}" cy="150" r="14" fill="url(#${glow.id})"/><circle cx="${x}" cy="150" r="2.4" fill="#ff8a3d"/><path d="M${x} 146 q6 -14 -2 -28 q-8 -14 4 -30" stroke="#9a968c" stroke-width="1.2" fill="none" opacity=".5"/>`
+              : `<circle cx="${x}" cy="172" r="1.6" fill="#3a3a36"/>`}`;
+    }).join('');
+    return wrap(
+      `<rect width="400" height="300" fill="url(#${sky.id})"/>
+       <rect x="110" y="70" width="180" height="90" fill="#4b4d4b"/><path d="M110 70 L132 54 L312 54 L290 70Z" fill="#5d5f5c"/>
+       ${palm(160, 110, -10) + palm(240, 100, 12) + palm(200, 128, 0, 1.1)}
+       <rect x="0" y="200" width="400" height="100" fill="#222220"/>
+       <rect x="120" y="190" width="160" height="12" fill="#3b2a1d"/><rect x="132" y="202" width="8" height="70" fill="#2a1d14"/><rect x="260" y="202" width="8" height="70" fill="#2a1d14"/>
+       <path d="M160 190 h80 v4 h-80z" fill="#6a5a46"/><path d="M188 194 q-2 -8 12 -8 q14 0 12 8" fill="#7a6c58"/>
+       ${sticks}
+       <path d="M300 196 q30 -10 40 20 q6 20 -8 40" stroke="#6b5b44" stroke-width="3" fill="none"/>
+       <rect x="150" y="186" width="14" height="8" fill="${RED}"/>
+       <rect width="400" height="300" fill="#000" opacity="${(3 - lit) * 0.15}"/>`,
+      sky.def + glow.def, '楼顶上点着三炷香的小桌'
+    );
+  };
+
+  /* 大门：对开木门，门楣上贴着“韦”。v.scissors 门上挂着剪刀 */
+  S.gate = (v = {}) => {
+    const lamp = rg([[0, '#efe0b0', 0.4], [1, '#efe0b0', 0]], 50, 20, 50);
+    return wrap(
+      `<rect width="400" height="300" fill="#121110"/>
+       <rect x="0" y="0" width="400" height="300" fill="#2a2926"/>
+       <ellipse cx="200" cy="40" rx="140" ry="90" fill="url(#${lamp.id})"/>
+       <rect x="110" y="60" width="180" height="240" fill="#1b1714"/>
+       <rect x="120" y="70" width="78" height="230" fill="#4a3628"/><rect x="202" y="70" width="78" height="230" fill="#4a3628"/>
+       <rect x="96" y="70" width="14" height="210" fill="${RED}" opacity=".75"/><rect x="290" y="70" width="14" height="210" fill="${RED}" opacity=".75"/>
+       <rect x="170" y="30" width="60" height="30" fill="${RED}"/><text x="200" y="53" text-anchor="middle" font-family="STKaiti,KaiTi,serif" font-size="22" fill="#1b1714">韦</text>
+       <circle cx="190" cy="180" r="5" fill="#8f7a5a"/><circle cx="210" cy="180" r="5" fill="#8f7a5a"/>
+       <rect x="160" y="190" width="80" height="6" fill="#6a5440"/>
+       ${v.scissors ? '<path d="M200 70 V100" stroke="#999" stroke-width="1"/><g transform="translate(200 120) rotate(180)"><circle cx="-6" cy="-14" r="5" fill="none" stroke="#c8c8c2" stroke-width="2.4"/><circle cx="6" cy="-14" r="5" fill="none" stroke="#c8c8c2" stroke-width="2.4"/><path d="M-4 -9 L3 18 M4 -9 L-3 18" stroke="#d8d8d2" stroke-width="2.6"/></g>' : ''}
+       <rect x="0" y="280" width="400" height="20" fill="#1d1c1a"/>`,
+      lamp.def, '贴着韦字的大门'
+    );
+  };
+
   /* 实拍图：img/ 下有图的场景用图，没有的继续用上面的 SVG。
      图片放进同一个 SVG 画布里，暗角、时间戳、熄烛这些效果照样叠在上面。 */
   const PHOTO = new Set(['village', 'oldhouse', 'room', 'cliff', 'selfie', 'road', 'box', 'altar', 'girlface', 'kitchen', 'call', 'mirror', 'door']);

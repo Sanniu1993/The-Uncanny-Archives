@@ -6,6 +6,7 @@
 - `index.html` 页面与样式（文件里没有 doctype/head：Artifact 发布时平台自动补，GitHub Pages 由 `build.sh` 补）
 - `engine.js` 游戏引擎，只认节点类型，不含剧情
 - `archive.js` 档案库索引：“封存中”的占位档案
+- `story-zoucuomen.js` 002《走错门》：民俗驱邪纪实，带幽默。案子开头可配 `ghost`（灵体称呼，默认“她”）、`meter`/`meterOut`（问灵计数物，默认蜡烛）、`seanceScene`、`scareScene`、`coverScene`；文本行写 `{ doc: '资料id' }` 可直接摊开一份资料
 - `story-hongtousheng.js` 故事数据：卡片信息（省简称 prov、市区代号 city、流水号 no、诡异等级 weird——合成事件编号如 [贵]H05000001；地点、保密等级）、资料 `clues`、流程 `nodes`、推理题与结局
 - `scenes.js` SVG 场景插画；换成真实图片时，在故事里把 `scene` 写成 `{ img: 'xxx.jpg' }`
 
