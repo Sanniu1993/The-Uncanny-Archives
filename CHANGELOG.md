@@ -63,3 +63,7 @@
 - 新增 `img/`：13 张场景图 + 3 张相册“有她”版本（village / oldhouse / selfie），均为 ChatGPT 生成，1024×768，每张 30–150KB。
 - `scenes.js`：有图的场景用 `<image>` 放进原来的 400×300 SVG 画布，暗角、时间戳照旧叠加；问灵供桌按 `lit` 在熄灭的蜡烛上叠暗斑和青烟。`phone` 仍用 SVG；`cliff` 的“有她”版本暂用半透明剪影，等出图后替换。
 - 《红头绳》木箱热区按新图微调：信 32,37｜算术本 69,36｜证明 31,67｜油纸包 69,69。
+
+## 2026-12-02 · GitHub Pages 上线
+- 新增 `build.sh`：生成 `_site/`，给 index.html 补完整 `<head>`（doctype、编码、视口），脚本带 commit 短哈希防缓存。
+- 新增 `.github/workflows/pages.yml`：push 到 main 自动构建并部署到 https://sanniu1993.github.io/The-Uncanny-Archives/ 。
