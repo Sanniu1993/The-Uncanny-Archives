@@ -67,3 +67,6 @@
 ## 2026-12-02 · GitHub Pages 上线
 - 新增 `build.sh`：生成 `_site/`，给 index.html 补完整 `<head>`（doctype、编码、视口），脚本带 commit 短哈希防缓存。
 - 新增 `.github/workflows/pages.yml`：push 到 main 自动构建并部署到 https://sanniu1993.github.io/The-Uncanny-Archives/ 。
+
+## 2026-12-02 · 按钮文字提亮
+- 新增按钮色变量 `--btn-ink / --btn-dim / --btn-line`；顶栏按钮、行动按钮、选项按钮、“返回档案库”、热区标签、“轻触继续”提示的文字和描边整体提亮（原为 #8e8a81 灰字 + 近黑描边，手机上看不清）。
