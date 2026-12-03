@@ -13,6 +13,8 @@
 ## 线上地址
 https://sanniu1993.github.io/The-Uncanny-Archives/ （push 到 main 后由 `.github/workflows/pages.yml` 调 `build.sh` 自动部署，约 1 分钟生效）
 
+访客统计：打开 https://sanniu1993.github.io/The-Uncanny-Archives/?stats ，左下角显示独立访客数和打开次数（不蒜子，只统计线上 Pages 版）。
+
 ## 本地试玩
 ```
 ./dev.sh && python3 -m http.server 8781

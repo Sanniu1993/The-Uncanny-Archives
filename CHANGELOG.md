@@ -99,3 +99,8 @@
 - 水箱热区按新图调整：手印 58,63｜盖子 50,51。
 - 测试：手机尺寸自动试玩到真相结局，15 张图全部加载、无报错；封面完整。
 - 待改：gamer（画成了背后视角）和 ritual（不是自拍）两张不是当事人视角，见 IMAGE_GUIDE_002.md。
+
+## 2026-12-03 · 访客统计
+- `build.sh` 给 GitHub Pages 版注入不蒜子计数（busuanzi，无需注册），统计全站独立访客 UV 和打开次数 PV。
+- 默认不显示；在网址后加 `?stats`（如 `https://sanniu1993.github.io/The-Uncanny-Archives/?stats`）左下角显示“访客 N 人 · 打开 N 次”。
+- 只在线上 Pages 版生效：dev.html 和 claude.ai artifact 都不计数。
